@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private technician profile document isolated strictly to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Technician display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Private verified Google account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional Google profile photo URL.",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "description": "RBAC role (technician by default; admin for bootstrapped owner or admin-promoted users).",
+          "enum": ["admin", "technician"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "role", "createdAt", "updatedAt"]
+    },
+    "CloudAutomotiveRecord": {
+      "title": "CloudAutomotiveRecord",
+      "description": "Cloud-synced automotive technical specification record owned by an authenticated technician.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the technician who synced this record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "description": "Automotive knowledge base record identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordType": {
+          "type": "string",
+          "description": "Specialized automotive record domain type.",
+          "enum": [
+            "vehicle_identification",
+            "ecu_pinout",
+            "sensor_specification",
+            "oscilloscope_waveform",
+            "component_specification",
+            "dtc_record",
+            "diagnostic_procedure"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable technical record title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "vehicleSummary": {
+          "type": "string",
+          "description": "Vehicle applicability summary (make, model, years, engine).",
+          "maxLength": 200
+        },
+        "engineCode": {
+          "type": "string",
+          "description": "Engine code identifier.",
+          "maxLength": 80
+        },
+        "componentName": {
+          "type": "string",
+          "description": "Primary automotive component or subsystem name.",
+          "maxLength": 160
+        },
+        "sourceTier": {
+          "type": "string",
+          "description": "Provenance source classification.",
+          "enum": [
+            "oem_verified",
+            "aftermarket_reference",
+            "generic_guidance",
+            "ai_interpretation"
+          ]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "description": "Verification status of the technical specification.",
+          "enum": ["verified", "partially_verified", "unverified", "conflict_flagged"]
+        },
+        "summaryText": {
+          "type": "string",
+          "description": "Concise technical summary and key measurements.",
+          "maxLength": 4000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 15 technical keyword tags."
+        },
+        "driveFileId": {
+          "type": "string",
+          "description": "Optional linked Google Drive file ID.",
+          "maxLength": 128
+        },
+        "docsDocumentId": {
+          "type": "string",
+          "description": "Optional linked Google Docs document ID.",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle state; archived is terminal and immutable.",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "recordId",
+        "recordType",
+        "title",
+        "vehicleSummary",
+        "engineCode",
+        "componentName",
+        "sourceTier",
+        "verificationStatus",
+        "summaryText",
+        "tags",
+        "driveFileId",
+        "docsDocumentId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiagnosticWorkspaceReport": {
+      "title": "DiagnosticWorkspaceReport",
+      "description": "Audit log of Google Docs reports, Google Drive backups, and Gmail dispatches linked to automotive records.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Report or dispatch title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "vehicleSummary": {
+          "type": "string",
+          "description": "Vehicle and engine applicability.",
+          "maxLength": 200
+        },
+        "recordId": {
+          "type": "string",
+          "description": "Referenced automotive technical record ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channel": {
+          "type": "string",
+          "description": "Google Workspace channel used.",
+          "enum": ["google_docs", "google_drive", "gmail"]
+        },
+        "externalId": {
+          "type": "string",
+          "description": "Google Docs document ID, Drive file ID, or Gmail message ID.",
+          "maxLength": 256
+        },
+        "externalUrl": {
+          "type": "string",
+          "description": "Direct link to the Google Docs/Drive resource if available.",
+          "maxLength": 500
+        },
+        "recipientEmail": {
+          "type": "string",
+          "description": "Recipient email for Gmail dispatches (empty string for Docs/Drive).",
+          "maxLength": 254
+        },
+        "notes": {
+          "type": "string",
+          "description": "Technician diagnostic notes.",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Report lifecycle status; sent is terminal and immutable.",
+          "enum": ["draft", "published", "sent"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "vehicleSummary",
+        "recordId",
+        "channel",
+        "externalId",
+        "externalUrl",
+        "recipientEmail",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private technician profile containing email PII, strictly isolated to owner get/write with list denied."
+    },
+    "/cloudRecords/{recordDocId}": {
+      "schema": { "$ref": "#/entities/CloudAutomotiveRecord" },
+      "description": "Cloud-synced automotive technical records scoped per authenticated technician."
+    },
+    "/diagnosticReports/{reportId}": {
+      "schema": { "$ref": "#/entities/DiagnosticWorkspaceReport" },
+      "description": "Workspace activity records linking automotive diagnostics to Google Docs, Google Drive, and Gmail."
+    }
+  }
+}

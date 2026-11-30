@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+comp-iso-relay-fuse-pdu,component_specification,component_specification.csv,Generic_Automotive,Generic_Automotive,Standard_ISO_280_Micro_Mini_Automotive_Relay_&_Blade_Fuse_PDU,2000-2026,,EFI Main / Fuel Pump ISO 4-Pin Relay & Power Bus,generic_guidance,verified,0.95,https://www.nhtsa.gov/,2026-11-20T08:00:00Z

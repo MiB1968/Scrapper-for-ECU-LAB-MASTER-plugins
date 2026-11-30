@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+dtc-u0100-can,dtc_record,dtc_record.csv,Generic_Automotive,Generic_Automotive,Generic_ISO_15765-4_CAN_Network_Vehicles,2008-2026,,ECM/PCM CAN Communication Bus,generic_guidance,verified,0.93,https://www.obd-codes.com/u0100,2026-11-20T08:00:00Z

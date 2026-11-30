@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+wfm-alternator-ripple,oscilloscope_waveform,oscilloscope_waveform.csv,Generic_Automotive,Generic_Automotive,Generic_3-Phase_12V_Automotive_Charging_System,2000-2026,,Alternator Charging Ripple (AC Coupled),aftermarket_reference,verified,0.94,https://www.picoauto.com/library/automotive-guided-tests/alternator-ripple,2026-11-20T08:00:00Z

@@ -1,0 +1,6 @@
+{
+  "name": "AutoElectric Lab Pro — Knowledge Scraper",
+  "description": "Automotive technical data scraper, JSON Schema Draft 2020-12 validator, oscilloscope reference library, and hybrid local AI diagnostic knowledge base.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

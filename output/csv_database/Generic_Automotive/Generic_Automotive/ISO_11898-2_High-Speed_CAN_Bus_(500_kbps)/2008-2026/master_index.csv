@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+wfm-can-bus-500k,oscilloscope_waveform,oscilloscope_waveform.csv,Generic_Automotive,Generic_Automotive,ISO_11898-2_High-Speed_CAN_Bus_(500_kbps),2008-2026,,High-Speed Powertrain CAN Bus (DLC Pins 6 & 14),aftermarket_reference,verified,0.96,https://www.picoauto.com/library/automotive-guided-tests/can-bus-physical-layer,2026-11-20T08:00:00Z

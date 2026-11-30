@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+wfm-maf-map-snap,oscilloscope_waveform,oscilloscope_waveform.csv,Generic_Automotive,Generic_Automotive,Generic_Analog_MAF_&_MAP_Snap-Throttle_Response,2005-2025,,MAF & MAP Synchronized Snap-Throttle Waveform,aftermarket_reference,verified,0.92,https://www.picoauto.com/library/automotive-guided-tests/air-flow-meter-hot-wire,2026-11-20T08:00:00Z

@@ -1,0 +1,304 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Reusable Hardened Global Primitives
+    // =========================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser()
+        && (
+          request.auth.token.email == 'rubenlleg12@gmail.com'
+          || (
+            exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+          )
+        );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidEmailString(val) {
+      return val is string && val.size() >= 3 && val.size() <= 254 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isValidOptionalEmailString(val) {
+      return val is string && (val.size() == 0 || (val.size() >= 3 && val.size() <= 254 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')));
+    }
+
+    function isValidTagsList(tags) {
+      return tags is list
+        && tags.size() <= 15
+        && (tags.size() == 0 || (tags[0] is string && tags[0].size() >= 1 && tags[0].size() <= 64));
+    }
+
+    // =========================================================================
+    // Validation Blueprints (Anti-Update-Gap)
+    // =========================================================================
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'photoURL', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && isValidEmailString(data.email)
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && data.role in ['admin', 'technician']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCloudRecord(data) {
+      return data.keys().hasAll([
+          'ownerId', 'recordId', 'recordType', 'title', 'vehicleSummary',
+          'engineCode', 'componentName', 'sourceTier', 'verificationStatus',
+          'summaryText', 'tags', 'driveFileId', 'docsDocumentId', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'recordId', 'recordType', 'title', 'vehicleSummary',
+          'engineCode', 'componentName', 'sourceTier', 'verificationStatus',
+          'summaryText', 'tags', 'driveFileId', 'docsDocumentId', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && isValidId(data.recordId)
+        && data.recordType in [
+          'vehicle_identification',
+          'ecu_pinout',
+          'sensor_specification',
+          'oscilloscope_waveform',
+          'component_specification',
+          'dtc_record',
+          'diagnostic_procedure'
+        ]
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.vehicleSummary is string && data.vehicleSummary.size() <= 200
+        && data.engineCode is string && data.engineCode.size() <= 80
+        && data.componentName is string && data.componentName.size() <= 160
+        && data.sourceTier in [
+          'oem_verified',
+          'aftermarket_reference',
+          'generic_guidance',
+          'ai_interpretation'
+        ]
+        && data.verificationStatus in [
+          'verified',
+          'partially_verified',
+          'unverified',
+          'conflict_flagged'
+        ]
+        && data.summaryText is string && data.summaryText.size() <= 4000
+        && isValidTagsList(data.tags)
+        && data.driveFileId is string && data.driveFileId.size() <= 128
+        && data.docsDocumentId is string && data.docsDocumentId.size() <= 128
+        && data.status in ['active', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDiagnosticReport(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'vehicleSummary', 'recordId', 'channel',
+          'externalId', 'externalUrl', 'recipientEmail', 'notes', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'vehicleSummary', 'recordId', 'channel',
+          'externalId', 'externalUrl', 'recipientEmail', 'notes', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.vehicleSummary is string && data.vehicleSummary.size() <= 200
+        && isValidId(data.recordId)
+        && data.channel in ['google_docs', 'google_drive', 'gmail']
+        && data.externalId is string && data.externalId.size() <= 256
+        && data.externalUrl is string && data.externalUrl.size() <= 500
+        && isValidOptionalEmailString(data.recipientEmail)
+        && data.notes is string && data.notes.size() <= 2000
+        && data.status in ['draft', 'published', 'sent']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection 1: /users/{userId} (Private Profile — Owner & Admin Scoped)
+    // =========================================================================
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && (
+          incoming().role == 'technician'
+          || (incoming().role == 'admin' && request.auth.token.email == 'rubenlleg12@gmail.com')
+        )
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Owner updates own profile metadata without changing role
+          (
+            isOwner(userId)
+            && incoming().email == request.auth.token.email
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt'])
+          )
+          ||
+          // Action 2: Admin updates a user's RBAC role
+          (
+            isAdmin()
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // Collection 2: /cloudRecords/{recordDocId} (Cloud-Synced Automotive Records)
+    // =========================================================================
+
+    match /cloudRecords/{recordDocId} {
+      allow get: if isSignedIn() && isValidId(recordDocId) && (resource == null || existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(recordDocId)
+        && isValidCloudRecord(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(recordDocId)
+        && isValidCloudRecord(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().recordId == existing().recordId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'archived'
+        && (
+          // Action 1: Update synced technical details or linked Workspace IDs
+          (
+            incoming().status == 'active'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'vehicleSummary', 'engineCode', 'componentName',
+              'sourceTier', 'verificationStatus', 'summaryText', 'tags',
+              'driveFileId', 'docsDocumentId', 'updatedAt'
+            ])
+          )
+          ||
+          // Action 2: Link Drive or Docs resource IDs only
+          (
+            incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly(['driveFileId', 'docsDocumentId', 'updatedAt'])
+          )
+          ||
+          // Action 3: Archive record (Terminal State Lock)
+          (
+            incoming().status == 'archived'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(recordDocId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // =========================================================================
+    // Collection 3: /diagnosticReports/{reportId} (Workspace Docs/Drive/Gmail Log)
+    // =========================================================================
+
+    match /diagnosticReports/{reportId} {
+      allow get: if isSignedIn() && isValidId(reportId) && (resource == null || existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidDiagnosticReport(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidDiagnosticReport(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().recordId == existing().recordId
+        && incoming().channel == existing().channel
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'sent'
+        && (
+          // Action 1: Edit report metadata/notes while not sent
+          (
+            incoming().status in ['draft', 'published']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'notes', 'externalId', 'externalUrl', 'status', 'updatedAt'])
+          )
+          ||
+          // Action 2: Mark report as sent (Terminal State Lock)
+          (
+            incoming().status == 'sent'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'externalId', 'recipientEmail', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(reportId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+  }
+}

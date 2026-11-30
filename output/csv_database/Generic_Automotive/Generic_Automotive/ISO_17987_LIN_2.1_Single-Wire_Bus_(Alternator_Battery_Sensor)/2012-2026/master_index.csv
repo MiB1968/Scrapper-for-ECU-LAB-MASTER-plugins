@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+wfm-lin-bus-19k2,oscilloscope_waveform,oscilloscope_waveform.csv,Generic_Automotive,Generic_Automotive,ISO_17987_LIN_2.1_Single-Wire_Bus_(Alternator_Battery_Sensor),2012-2026,,LIN Bus Single-Wire Communication Signal,aftermarket_reference,verified,0.92,https://www.picoauto.com/library/automotive-guided-tests/lin-bus,2026-11-20T08:00:00Z

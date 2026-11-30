@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+proc-ecu-power-ground-vdrop,diagnostic_procedure,diagnostic_procedure.csv,Generic_Automotive,Generic_Automotive,Universal_12V_Automotive_ECU_Bench_&_In-Vehicle_Verification,1996-2026,,ECU Power Supply (KL30/KL15/+B) & Ground Circuit Verification,generic_guidance,verified,0.97,https://www.picoauto.com/library/training,2026-11-20T08:00:00Z

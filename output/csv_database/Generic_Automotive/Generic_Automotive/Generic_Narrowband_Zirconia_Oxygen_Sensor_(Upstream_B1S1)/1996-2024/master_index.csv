@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+wfm-o2-zirconia,oscilloscope_waveform,oscilloscope_waveform.csv,Generic_Automotive,Generic_Automotive,Generic_Narrowband_Zirconia_Oxygen_Sensor_(Upstream_B1S1),1996-2024,,Narrowband Zirconia O2 Switching Waveform,aftermarket_reference,verified,0.93,https://www.picoauto.com/library/automotive-guided-tests/lambda-sensor-zirconia,2026-11-20T08:00:00Z

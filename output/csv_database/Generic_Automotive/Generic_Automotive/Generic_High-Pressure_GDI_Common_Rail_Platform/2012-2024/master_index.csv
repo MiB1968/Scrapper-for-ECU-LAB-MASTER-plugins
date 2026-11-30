@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+sen-generic-frp-gdi,sensor_specification,sensor_specification.csv,Generic_Automotive,Generic_Automotive,Generic_High-Pressure_GDI_Common_Rail_Platform,2012-2024,,Fuel Rail Pressure Sensor (FRP),generic_guidance,partially_verified,0.88,https://www.picoauto.com/library/automotive-guided-tests/fuel-pressure,2026-11-20T08:00:00Z

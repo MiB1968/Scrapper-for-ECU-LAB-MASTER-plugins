@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autoelectriclab.pro/schemas/waveform.schema.json",
+  "title": "Oscilloscope Signal Reference Waveform Record",
+  "description": "Strict Draft 2020-12 schema for automotive oscilloscope waveform libraries, capture settings, normal vs abnormal signatures, and diagnostic interpretations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "record_type",
+    "category",
+    "vehicle",
+    "component",
+    "technical_specifications",
+    "waveform_profile",
+    "pin_configuration",
+    "diagnostic_procedure",
+    "expected_measurements",
+    "failure_symptoms",
+    "related_dtcs",
+    "diagnostic_interpretation",
+    "source",
+    "data_quality",
+    "ai_ingestion"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "record_id": { "type": "string", "minLength": 4 },
+    "record_type": { "const": "oscilloscope_waveform" },
+    "category": { "type": "string" },
+    "vehicle": {
+      "type": "object",
+      "required": ["manufacturer", "model", "year_start", "year_end", "engine_code", "engine_displacement", "fuel_type"],
+      "properties": {
+        "manufacturer": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "year_start": { "type": ["integer", "null"] },
+        "year_end": { "type": ["integer", "null"] },
+        "engine_code": { "type": ["string", "null"] },
+        "engine_displacement": { "type": ["string", "null"] },
+        "fuel_type": { "type": ["string", "null"] }
+      }
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "manufacturer": { "type": ["string", "null"] },
+        "part_number": { "type": ["string", "null"] },
+        "component_type": { "type": ["string", "null"] }
+      }
+    },
+    "technical_specifications": {
+      "type": "object",
+      "properties": {
+        "operating_voltage": { "type": ["string", "null"] },
+        "reference_voltage": { "type": ["string", "null"] },
+        "resistance": { "type": ["string", "null"] },
+        "signal_voltage": { "type": ["string", "null"] },
+        "frequency": { "type": ["string", "null"] },
+        "duty_cycle": { "type": ["string", "null"] },
+        "waveform_type": { "type": ["string", "null"] },
+        "measurement_conditions": { "type": ["string", "null"] },
+        "normalized_units": { "type": ["object", "null"] }
+      }
+    },
+    "waveform_profile": {
+      "type": "object",
+      "required": [
+        "signal_type",
+        "expected_amplitude",
+        "frequency",
+        "duty_cycle",
+        "time_base",
+        "voltage_scale",
+        "normal_waveform_description",
+        "abnormal_waveform_characteristics"
+      ],
+      "properties": {
+        "signal_type": {
+          "enum": [
+            "ckp_inductive",
+            "ckp_hall",
+            "cmp_hall",
+            "ckp_cmp_sync",
+            "injector_control",
+            "ignition_primary",
+            "alternator_ripple",
+            "can_bus",
+            "lin_bus",
+            "pwm_actuator",
+            "oxygen_sensor",
+            "maf_map_signal"
+          ]
+        },
+        "expected_amplitude": { "type": ["string", "null"] },
+        "frequency": { "type": ["string", "null"] },
+        "duty_cycle": { "type": ["string", "null"] },
+        "time_base": { "type": ["string", "null"] },
+        "voltage_scale": { "type": ["string", "null"] },
+        "coupling": { "type": ["string", "null"] },
+        "trigger_edge": { "type": ["string", "null"] },
+        "trigger_level": { "type": ["string", "null"] },
+        "normal_waveform_description": { "type": "string" },
+        "abnormal_waveform_characteristics": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "pin_configuration": { "type": "array", "items": { "type": "object" } },
+    "diagnostic_procedure": { "type": "array", "items": { "type": "string" } },
+    "expected_measurements": { "type": "array", "items": { "type": "object" } },
+    "failure_symptoms": { "type": "array", "items": { "type": "string" } },
+    "related_dtcs": { "type": "array", "items": { "type": "string" } },
+    "diagnostic_interpretation": { "type": "array", "items": { "type": "string" } },
+    "source": {
+      "type": "object",
+      "required": ["source_name", "source_url", "document_title", "publication_date", "license", "extracted_at"],
+      "properties": {
+        "source_name": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "document_title": { "type": ["string", "null"] },
+        "publication_date": { "type": ["string", "null"] },
+        "license": { "type": ["string", "null"] },
+        "extracted_at": { "type": ["string", "null"] },
+        "source_tier": { "enum": ["oem_verified", "aftermarket_reference", "generic_guidance", "ai_interpretation"] }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "required": ["verification_status", "confidence_score", "completeness", "validation_errors"],
+      "properties": {
+        "verification_status": { "enum": ["verified", "partially_verified", "unverified", "conflict_flagged"] },
+        "confidence_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "completeness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "validation_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ai_ingestion": {
+      "type": "object",
+      "required": ["ready", "embedding_text", "tags", "search_keywords", "related_record_ids"],
+      "properties": {
+        "ready": { "type": "boolean" },
+        "embedding_text": { "type": ["string", "null"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "search_keywords": { "type": "array", "items": { "type": "string" } },
+        "related_record_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

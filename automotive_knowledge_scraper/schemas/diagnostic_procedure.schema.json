@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autoelectriclab.pro/schemas/diagnostic_procedure.schema.json",
+  "title": "Automotive Diagnostic Procedure Record",
+  "description": "Strict Draft 2020-12 schema for structured multimeter, oscilloscope, voltage drop, continuity, sensor simulation, and circuit isolation procedures.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "record_type",
+    "category",
+    "vehicle",
+    "component",
+    "procedure_metadata",
+    "technical_specifications",
+    "pin_configuration",
+    "diagnostic_procedure",
+    "expected_measurements",
+    "failure_symptoms",
+    "related_dtcs",
+    "diagnostic_interpretation",
+    "source",
+    "data_quality",
+    "ai_ingestion"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "record_id": { "type": "string", "minLength": 4 },
+    "record_type": { "const": "diagnostic_procedure" },
+    "category": { "type": "string" },
+    "vehicle": {
+      "type": "object",
+      "required": ["manufacturer", "model", "year_start", "year_end", "engine_code", "engine_displacement", "fuel_type"],
+      "properties": {
+        "manufacturer": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "year_start": { "type": ["integer", "null"] },
+        "year_end": { "type": ["integer", "null"] },
+        "engine_code": { "type": ["string", "null"] },
+        "engine_displacement": { "type": ["string", "null"] },
+        "fuel_type": { "type": ["string", "null"] }
+      }
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "manufacturer": { "type": ["string", "null"] },
+        "part_number": { "type": ["string", "null"] },
+        "component_type": { "type": ["string", "null"] }
+      }
+    },
+    "procedure_metadata": {
+      "type": "object",
+      "required": ["test_method", "required_instruments", "safety_precautions", "pass_criteria", "fail_criteria"],
+      "properties": {
+        "test_method": {
+          "enum": [
+            "multimeter_voltage",
+            "voltage_drop",
+            "resistance_continuity",
+            "oscilloscope_capture",
+            "sensor_simulation",
+            "actuator_bench_test",
+            "ecu_power_ground_verification",
+            "circuit_fault_isolation"
+          ]
+        },
+        "required_instruments": { "type": "array", "items": { "type": "string" } },
+        "safety_precautions": { "type": "array", "items": { "type": "string" } },
+        "pass_criteria": { "type": "string" },
+        "fail_criteria": { "type": "string" }
+      }
+    },
+    "technical_specifications": {
+      "type": "object",
+      "properties": {
+        "operating_voltage": { "type": ["string", "null"] },
+        "reference_voltage": { "type": ["string", "null"] },
+        "resistance": { "type": ["string", "null"] },
+        "signal_voltage": { "type": ["string", "null"] },
+        "frequency": { "type": ["string", "null"] },
+        "duty_cycle": { "type": ["string", "null"] },
+        "waveform_type": { "type": ["string", "null"] },
+        "measurement_conditions": { "type": ["string", "null"] },
+        "normalized_units": { "type": ["object", "null"] }
+      }
+    },
+    "pin_configuration": { "type": "array", "items": { "type": "object" } },
+    "diagnostic_procedure": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "expected_measurements": { "type": "array", "items": { "type": "object" } },
+    "failure_symptoms": { "type": "array", "items": { "type": "string" } },
+    "related_dtcs": { "type": "array", "items": { "type": "string" } },
+    "diagnostic_interpretation": { "type": "array", "items": { "type": "string" } },
+    "source": {
+      "type": "object",
+      "required": ["source_name", "source_url", "document_title", "publication_date", "license", "extracted_at"],
+      "properties": {
+        "source_name": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "document_title": { "type": ["string", "null"] },
+        "publication_date": { "type": ["string", "null"] },
+        "license": { "type": ["string", "null"] },
+        "extracted_at": { "type": ["string", "null"] },
+        "source_tier": { "enum": ["oem_verified", "aftermarket_reference", "generic_guidance", "ai_interpretation"] }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "required": ["verification_status", "confidence_score", "completeness", "validation_errors"],
+      "properties": {
+        "verification_status": { "enum": ["verified", "partially_verified", "unverified", "conflict_flagged"] },
+        "confidence_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "completeness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "validation_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ai_ingestion": {
+      "type": "object",
+      "required": ["ready", "embedding_text", "tags", "search_keywords", "related_record_ids"],
+      "properties": {
+        "ready": { "type": "boolean" },
+        "embedding_text": { "type": ["string", "null"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "search_keywords": { "type": "array", "items": { "type": "string" } },
+        "related_record_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

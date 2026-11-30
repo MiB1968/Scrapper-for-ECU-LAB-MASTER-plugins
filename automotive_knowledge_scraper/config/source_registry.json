@@ -1,0 +1,101 @@
+[
+  {
+    "domain": "charm.li",
+    "name": "Operation CHARM Public Automotive Service Reference",
+    "manufacturer_family": "Multi-OEM Public Service Manuals",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.33,
+    "crawl_delay_sec": 3.0,
+    "license": "Public repair data archive",
+    "enabled": true
+  },
+  {
+    "domain": "techinfo.toyota.com",
+    "name": "Toyota Technical Information System (TIS)",
+    "manufacturer_family": "Toyota / Lexus / Scion",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.25,
+    "crawl_delay_sec": 4.0,
+    "license": "Authorized OEM technical reference",
+    "enabled": true
+  },
+  {
+    "domain": "toyota-tech.eu",
+    "name": "Toyota Europe Technical Information",
+    "manufacturer_family": "Toyota / Lexus Europe",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.25,
+    "crawl_delay_sec": 4.0,
+    "license": "Authorized OEM technical reference",
+    "enabled": true
+  },
+  {
+    "domain": "techinfo.honda.com",
+    "name": "Honda Service Express Technical Portal",
+    "manufacturer_family": "Honda / Acura",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.25,
+    "crawl_delay_sec": 4.0,
+    "license": "Authorized OEM technical reference",
+    "enabled": true
+  },
+  {
+    "domain": "motorcraftservice.com",
+    "name": "Ford Motorcraft Service Technical Information",
+    "manufacturer_family": "Ford / Lincoln",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.25,
+    "crawl_delay_sec": 4.0,
+    "license": "Authorized OEM technical reference",
+    "enabled": true
+  },
+  {
+    "domain": "service.gm.com",
+    "name": "GM Service Information Technical Portal",
+    "manufacturer_family": "Chevrolet / GMC / Buick / Cadillac",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.25,
+    "crawl_delay_sec": 4.0,
+    "license": "Authorized OEM technical reference",
+    "enabled": true
+  },
+  {
+    "domain": "nhtsa.gov",
+    "name": "NHTSA Public Service Bulletins & Technical Communications",
+    "manufacturer_family": "All Manufacturers (US Public TSBs)",
+    "source_tier": "oem_verified",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.5,
+    "crawl_delay_sec": 2.0,
+    "license": "U.S. Government Public Domain",
+    "enabled": true
+  },
+  {
+    "domain": "picoauto.com",
+    "name": "PicoScope Automotive Public Guided Tests & Waveform Library",
+    "manufacturer_family": "Multi-OEM Oscilloscope Reference",
+    "source_tier": "aftermarket_reference",
+    "allowed_path_prefixes": ["/library"],
+    "requests_per_second": 0.25,
+    "crawl_delay_sec": 4.0,
+    "license": "Public educational diagnostic reference (attribute source)",
+    "enabled": true
+  },
+  {
+    "domain": "obd-codes.com",
+    "name": "Public OBD-II Generic Trouble Code Reference",
+    "manufacturer_family": "Generic SAE J2012 / OBD-II",
+    "source_tier": "generic_guidance",
+    "allowed_path_prefixes": ["/"],
+    "requests_per_second": 0.5,
+    "crawl_delay_sec": 2.0,
+    "license": "Public informational reference — verify against OEM manual",
+    "enabled": true
+  }
+]

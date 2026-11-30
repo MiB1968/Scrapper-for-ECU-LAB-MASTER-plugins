@@ -1,0 +1,3 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+ext-startmycar-com-isuzu-d-max-owner-s-manual--ylhu,oscilloscope_waveform,oscilloscope_waveform.csv,Isuzu,Isuzu,Universal_Platform,Unspecified_Year,,Isuzu D-Max owner's manual - StartMyCar,oem_verified,unverified,0.89,https://www.startmycar.com/ca/isuzu/d-max/info/manuals,2026-11-27T07:04:20.562Z
+ext-startmycar-com-isuzu-d-max-owner-s-manual--x921,component_specification,component_specification.csv,Isuzu,Isuzu,Universal_Platform,Unspecified_Year,,Isuzu D-Max owner's manual - StartMyCar,oem_verified,unverified,0.89,https://www.startmycar.com/ca/isuzu/d-max/info/manuals,2026-11-27T07:03:17.785Z

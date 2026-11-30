@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autoelectriclab.pro/schemas/sensor.schema.json",
+  "title": "Automotive Sensor Technical Specification Record",
+  "description": "Strict Draft 2020-12 schema for automotive engine management sensors (CKP, CMP, MAF, MAP, TPS, ECT, IAT, O2, FRP, APP).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "record_type",
+    "category",
+    "vehicle",
+    "component",
+    "technical_specifications",
+    "pin_configuration",
+    "diagnostic_procedure",
+    "expected_measurements",
+    "failure_symptoms",
+    "related_dtcs",
+    "diagnostic_interpretation",
+    "source",
+    "data_quality",
+    "ai_ingestion"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "record_id": { "type": "string", "minLength": 4 },
+    "record_type": { "const": "sensor_specification" },
+    "category": { "type": "string" },
+    "vehicle": {
+      "type": "object",
+      "required": ["manufacturer", "model", "year_start", "year_end", "engine_code", "engine_displacement", "fuel_type"],
+      "properties": {
+        "manufacturer": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "year_start": { "type": ["integer", "null"] },
+        "year_end": { "type": ["integer", "null"] },
+        "engine_code": { "type": ["string", "null"] },
+        "engine_displacement": { "type": ["string", "null"] },
+        "fuel_type": { "type": ["string", "null"] }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["name", "manufacturer", "part_number", "component_type"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "manufacturer": { "type": ["string", "null"] },
+        "part_number": { "type": ["string", "null"] },
+        "component_type": {
+          "type": ["string", "null"],
+          "enum": ["CKP", "CMP", "MAF", "MAP", "TPS", "ECT", "IAT", "O2", "FRP", "APP", null]
+        },
+        "sensing_principle": { "type": ["string", "null"] }
+      }
+    },
+    "technical_specifications": {
+      "type": "object",
+      "required": [
+        "operating_voltage",
+        "reference_voltage",
+        "resistance",
+        "signal_voltage",
+        "frequency",
+        "duty_cycle",
+        "waveform_type",
+        "measurement_conditions"
+      ],
+      "properties": {
+        "operating_voltage": { "type": ["string", "null"] },
+        "reference_voltage": { "type": ["string", "null"] },
+        "resistance": { "type": ["string", "null"] },
+        "signal_voltage": { "type": ["string", "null"] },
+        "frequency": { "type": ["string", "null"] },
+        "duty_cycle": { "type": ["string", "null"] },
+        "waveform_type": { "type": ["string", "null"] },
+        "measurement_conditions": { "type": ["string", "null"] },
+        "normalized_units": { "type": ["object", "null"] }
+      }
+    },
+    "pin_configuration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pin": { "type": "string" },
+          "terminal": { "type": ["string", "null"] },
+          "wire_color": { "type": ["string", "null"] },
+          "function": { "type": "string" },
+          "expected_voltage": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "diagnostic_procedure": { "type": "array", "items": { "type": "string" } },
+    "expected_measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": { "type": "string" },
+          "parameter": { "type": "string" },
+          "expected_value": { "type": "string" },
+          "unit": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "failure_symptoms": { "type": "array", "items": { "type": "string" } },
+    "related_dtcs": { "type": "array", "items": { "type": "string" } },
+    "diagnostic_interpretation": { "type": "array", "items": { "type": "string" } },
+    "source": {
+      "type": "object",
+      "required": ["source_name", "source_url", "document_title", "publication_date", "license", "extracted_at"],
+      "properties": {
+        "source_name": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "document_title": { "type": ["string", "null"] },
+        "publication_date": { "type": ["string", "null"] },
+        "license": { "type": ["string", "null"] },
+        "extracted_at": { "type": ["string", "null"] },
+        "source_tier": { "enum": ["oem_verified", "aftermarket_reference", "generic_guidance", "ai_interpretation"] }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "required": ["verification_status", "confidence_score", "completeness", "validation_errors"],
+      "properties": {
+        "verification_status": { "enum": ["verified", "partially_verified", "unverified", "conflict_flagged"] },
+        "confidence_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "completeness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "validation_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ai_ingestion": {
+      "type": "object",
+      "required": ["ready", "embedding_text", "tags", "search_keywords", "related_record_ids"],
+      "properties": {
+        "ready": { "type": "boolean" },
+        "embedding_text": { "type": ["string", "null"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "search_keywords": { "type": "array", "items": { "type": "string" } },
+        "related_record_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+wfm-ignition-primary-cop,oscilloscope_waveform,oscilloscope_waveform.csv,Generic_Automotive,Generic_Automotive,Generic_Inductive_Primary_Ignition_Coil_(2-Wire_Non-Smart),2005-2024,,Ignition Coil Primary Voltage Waveform,aftermarket_reference,verified,0.93,https://www.picoauto.com/library/automotive-guided-tests/primary-ignition-voltage,2026-11-20T08:00:00Z

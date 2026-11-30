@@ -1,0 +1,3 @@
+record_id,record_type,category_csv_file,brand,manufacturer,model,year_range,engine_code,component_name,source_tier,verification_status,completeness,source_url,extracted_at
+ecu-honda-r18z1-keihin-ab,ecu_pinout,ecu_pinout.csv,Honda,"Honda_Motor_Co.,_Ltd.",Civic,2012-2015,R18Z1,Keihin PCM Connectors A (49-Pin) & B (49-Pin),oem_verified,verified,0.93,https://charm.li/Honda/2013/Civic/,2026-11-20T08:00:00Z
+veh-honda-civic-r18z1-2012,vehicle_identification,vehicle_identification.csv,Honda,"Honda_Motor_Co.,_Ltd.",Civic,2012-2015,R18Z1,Powertrain Control Module (PCM),oem_verified,verified,0.91,https://www.nhtsa.gov/vehicle/2013/HONDA/CIVIC,2026-11-20T08:00:00Z
